@@ -1,0 +1,9 @@
+package com.migrantshield.service;
+
+
+
+public interface MigrantCardService {
+
+
+
+}

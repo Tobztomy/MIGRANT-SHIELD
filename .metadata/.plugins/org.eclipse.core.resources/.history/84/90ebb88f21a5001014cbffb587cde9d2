@@ -1,0 +1,5 @@
+package com.migrantshield.repository;
+
+public interface JobDetailsRepository {
+
+}

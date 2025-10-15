@@ -1,0 +1,42 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+    <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form:form method="post" modelAttribute="job" action="/job/add">
+<form:hidden path="jobId" />
+    <table>
+        <tr>
+            <td>Description:</td>
+            <td><form:input path="jobDescription" /></td>
+        </tr>
+        <tr>
+            <td>Location:</td>
+            <td><form:input path="jobLocation" /></td>
+        </tr>
+        <tr>
+            <td>Start Date & Time:</td>
+            <td><form:input path="jobStartDate" type="datetime-local" /></td>
+        </tr>
+        <tr>
+            <td>Contractor ID:</td>
+            <td><form:input path="contractorId" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="Add Job" />
+            </td>
+        </tr>
+    </table>
+</form:form>
+
+<a href="/job/list">View All Jobs</a>
+</body>
+</body>
+</html>

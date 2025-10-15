@@ -1,0 +1,62 @@
+package com.migrantshield.entity;
+
+import java.time.LocalDate;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+import com.migrantshield.service.JobDetailsService;
+import com.migrantshield.service.MigrantCardService;
+
+public class JobCard {
+	@Autowired
+    private JobDetailsService jobDetailsService;
+
+    @Autowired
+    private MigrantCardService cardService;
+
+    // Contractor sends request for job card
+    @PostMapping("/verify")
+    public ModelAndView sendForVerification(@RequestParam Long jobId,
+                                            @RequestParam Long migrantId) {
+
+        JobDetails job = jobDetailsService.getJobById(jobId);
+
+        // Update job status
+        job.setJobStatus("Verification Requested");
+        jobDetailsService.updateJob(job);
+
+        // Create MigrantCard entry
+        MigrantCard card = new MigrantCard();
+        card.setMigrant(job.getMigrant());
+        card.setContractor(job.getContractor());
+        card.setCardStatus("Pending");
+        card.setCardAppliedDate(LocalDate.now());
+        cardService.applyCard(card);
+
+        return new ModelAndView("redirect:/job/contractor/requests/" + job.getContractor().getId());
+    }
+
+    // Station views pending cards
+    @GetMapping("/station/cards")
+    public ModelAndView viewPendingCards() {
+        ModelAndView mav = new ModelAndView("stationCards");
+        mav.addObject("cards", cardService.getPendingCards());
+        return mav;
+    }
+
+    // Station issues card
+    @PostMapping("/station/issue")
+    public ModelAndView issueCard(@RequestParam Long cardId) {
+        MigrantCard card = cardService.getCardById(cardId);
+        card.setCardStatus("Issued");
+        card.setCardGeneratedAt(java.time.LocalDateTime.now());
+        cardService.updateCard(card);
+
+        return new ModelAndView("redirect:/job/station/cards");
+    }
+
+}

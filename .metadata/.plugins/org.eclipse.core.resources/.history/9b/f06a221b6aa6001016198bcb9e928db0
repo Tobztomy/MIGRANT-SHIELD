@@ -1,0 +1,38 @@
+package com.migrantshield.service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.migrantshield.entity.MigrantCard;
+import com.migrantshield.repository.MigrantCardRepository;
+
+@Service
+public class MigrantCardServiceImpl implements MigrantCardService{
+	 @Autowired
+	    private MigrantCardRepository cardRepo;
+
+	    @Override
+	    public MigrantCard applyCard(MigrantCard card) {
+	        return cardRepo.save(card);
+	    }
+
+	    @Override
+	    public MigrantCard updateCard(MigrantCard card) {
+	        return cardRepo.save(card);
+	    }
+
+	    @Override
+	    public MigrantCard getCardById(Long cardId) {
+	        return cardRepo.findById(cardId).orElse(null);
+	    }
+
+	    @Override
+	    public List<MigrantCard> getPendingCards() {
+	        return cardRepo.findByCardStatus("Pending");
+	    }
+	    
+	    
+}

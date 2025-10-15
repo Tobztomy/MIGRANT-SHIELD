@@ -1,0 +1,53 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h2>Migrant Card Requests</h2>
+
+<table border="1">
+    <tr>
+        <th>Card ID</th>
+        <th>Migrant Name</th>
+        <th>Applied Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    <c:forEach var="card" items="${cards}">
+        <tr>
+            <td>${card.cardId}</td>
+            <td>${card.migrant.name}</td>
+            <td>${card.cardAppliedDate}</td>
+            <td>${card.cardStatus}</td>
+            <td>
+                <c:choose>
+                    <c:when test="${card.cardStatus eq 'Pending'}">
+                        <form action="${pageContext.request.contextPath}/station/approveCard" method="post" style="display:inline">
+                            <input type="hidden" name="cardId" value="${card.cardId}">
+                            <input type="hidden" name="stationId" value="${card.migrant.station.stationId}">
+                            <button type="submit">Approve</button>
+                        </form>
+                        <form action="${pageContext.request.contextPath}/station/rejectCard" method="post" style="display:inline">
+                            <input type="hidden" name="cardId" value="${card.cardId}">
+                            <input type="hidden" name="stationId" value="${card.migrant.station.stationId}">
+                            <button type="submit">Reject</button>
+                        </form>
+                    </c:when>
+                    <c:otherwise>
+                        ${card.cardStatus}
+                    </c:otherwise>
+                </c:choose>
+            </td>
+        </tr>
+    </c:forEach>
+</table>
+
+
+</body>
+</html>

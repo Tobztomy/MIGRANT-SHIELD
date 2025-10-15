@@ -1,0 +1,39 @@
+package com.migrantshield.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+import com.migrantshield.entity.MigrantCard;
+import com.migrantshield.service.JobDetailsService;
+
+@Controller
+public class StationController {
+	 @Autowired
+	    private JobDetailsService jobService;
+
+	    @GetMapping("/viewRequests")
+	    public ModelAndView viewRequests(@RequestParam Long stationId) {
+	        List<MigrantCard> cards = jobService.getCardsByStation(stationId);
+	        ModelAndView mv = new ModelAndView("viewRequests");
+	        mv.addObject("cards", cards);
+	        return mv;
+	    }
+
+	    @PostMapping("/approveCard")
+	    public String approveCard(@RequestParam Long cardId, @RequestParam Long stationId) {
+	        jobService.approveCard(cardId);
+	        return "redirect:/station/viewRequests?stationId=" + stationId;
+	    }
+
+	    @PostMapping("/rejectCard")
+	    public String rejectCard(@RequestParam Long cardId, @RequestParam Long stationId) {
+	        jobService.rejectCard(cardId);
+	        return "redirect:/station/viewRequests?stationId=" + stationId;
+	    }
+}

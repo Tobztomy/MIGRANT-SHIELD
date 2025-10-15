@@ -1,0 +1,35 @@
+package com.migrantshield.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+import com.migrantshield.service.MigrantCardService;
+
+
+@Controller
+public class StationController {
+	
+
+	
+	@Autowired
+    private MigrantCardService migrantCardService;
+
+    @GetMapping("/migrantCardsByStation")
+    public ModelAndView viewCards(@RequestParam("stationId") Long stationId) {
+        ModelAndView mv = new ModelAndView("stationCards"); // JSP page name
+        mv.addObject("migrantCards", migrantCardService.getCardsByStation(stationId));
+        mv.addObject("stationId", stationId); 
+     // Print to terminal
+        System.out.println("Migrant Cards for Station ID " + stationId + ":");
+        for (MigrantCard card : cards) {
+            System.out.println("Card ID: " + card.getCardId() +
+                               ", Migrant: " + card.getMigrant().getName() +
+                               ", Contractor: " + card.getContractor().getName() +
+                               ", Status: " + card.getCardStatus());
+        }
+        return mv;
+    }
+}

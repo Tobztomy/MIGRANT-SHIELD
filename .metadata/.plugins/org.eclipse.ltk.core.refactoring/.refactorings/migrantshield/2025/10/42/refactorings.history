@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;migrantshield/src/main/webapp/WEB-INF/jsp/admincontractorProfile.jsp&apos; to &apos;adminContractorProfile.jsp&apos;" description="Rename resource &apos;admincontractorProfile.jsp&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/webapp/WEB-INF/jsp/admincontractorProfile.jsp" name="adminContractorProfile.jsp" stamp="1760457114468" updateReferences="true"/>
+</session>

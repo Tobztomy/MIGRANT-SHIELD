@@ -1,0 +1,66 @@
+package com.migrantshield.service;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.migrantshield.entity.MigrantCard;
+import com.migrantshield.repository.MigrantCardRepository;
+
+@Service
+public class MigrantCardServiceImpl implements MigrantCardService{
+	 @Autowired
+	    private MigrantCardRepository cardRepo;
+
+	    @Override
+	    public MigrantCard applyCard(MigrantCard card) {
+	        return cardRepo.save(card);
+	    }
+
+	    @Override
+	    public MigrantCard updateCard(MigrantCard card) {
+	        return cardRepo.save(card);
+	    }
+
+	    @Override
+	    public MigrantCard getCardById(Long cardId) {
+	        return cardRepo.findById(cardId).orElse(null);
+	    }
+
+	    @Override
+	    public List<MigrantCard> getPendingCards() {
+	        return cardRepo.findByCardStatus("Pending");
+	    }
+	    
+	    @Autowired
+	    private MigrantCardRepository cardRepository;
+
+	    @Override
+	    public List<MigrantCard> getCardsByStation(Long stationId) {
+	        // Option 1: Using custom repository query
+	        return cardRepository.findCardsByStation(stationId);
+
+	        // Option 2 (if no custom query): filter in memory
+	        // return cardRepository.findAll().stream()
+	        //        .filter(c -> c.getMigrant().getStation().getStationId().equals(stationId))
+	        //        .toList();
+	    }
+
+	    @Override
+	    public void approveCard(Long cardId) {
+	        MigrantCard card = cardRepository.findById(cardId)
+	                .orElseThrow(() -> new RuntimeException("Card not found with ID: " + cardId));
+	        card.setCardStatus("Approved");
+	        cardRepository.save(card);
+	    }
+
+	    @Override
+	    public void rejectCard(Long cardId) {
+	        MigrantCard card = cardRepository.findById(cardId)
+	                .orElseThrow(() -> new RuntimeException("Card not found with ID: " + cardId));
+	        card.setCardStatus("Rejected");
+	        cardRepository.save(card);
+	    }
+}

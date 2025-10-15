@@ -1,0 +1,17 @@
+package com.migrantshield.service;
+
+import java.util.List;
+
+import javax.smartcardio.Card;
+
+
+public interface MigrantCardService {
+	
+
+    
+    
+    // Get all cards for a specific police station
+    List<Card> getCardsByStation(Long stationId);
+
+
+}

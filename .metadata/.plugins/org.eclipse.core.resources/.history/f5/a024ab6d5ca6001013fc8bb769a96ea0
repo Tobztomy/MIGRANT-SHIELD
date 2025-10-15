@@ -1,0 +1,14 @@
+package com.migrantshield.service;
+
+import java.util.List;
+
+import com.migrantshield.entity.MigrantCard;
+
+public interface MigrantCardService {
+	
+	MigrantCard applyCard(MigrantCard card);
+    MigrantCard updateCard(MigrantCard card);
+    MigrantCard getCardById(Long cardId);
+    List<MigrantCard> getPendingCards();
+
+}

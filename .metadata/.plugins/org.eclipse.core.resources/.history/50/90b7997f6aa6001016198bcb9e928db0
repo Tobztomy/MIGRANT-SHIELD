@@ -1,0 +1,16 @@
+package com.migrantshield.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller
+public class StationController {
+	@GetMapping("/cardsByStation")
+	public ModelAndView viewCards(@RequestParam("stationId") Long stationId) {
+	    ModelAndView mv = new ModelAndView("migrantCards");
+	    mv.addObject("cards", migrantCardService.getCardsByStation(stationId));
+	    return mv;
+	}
+}

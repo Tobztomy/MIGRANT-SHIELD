@@ -1,0 +1,11 @@
+package com.migrantshield.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.migrantshield.entity.MigrantCard;
+
+public interface MigrantCardRepository extends JpaRepository<MigrantCard, Long> {
+	List<MigrantCard> findByCardStatus(String status);
+}

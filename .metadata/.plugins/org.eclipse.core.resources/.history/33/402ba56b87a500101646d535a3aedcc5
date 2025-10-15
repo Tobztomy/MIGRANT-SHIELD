@@ -1,0 +1,91 @@
+package com.migrantshield.controller;
+
+
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.ModelAndView;
+
+import com.migrantshield.entity.Contractor;
+import com.migrantshield.entity.JobDetails;
+import com.migrantshield.service.ContractorService;
+import com.migrantshield.service.JobDetailsService;
+
+import jakarta.servlet.http.HttpSession;
+
+@Autowired
+private JobDetailsService jobDetailsService;
+
+@Autowired
+private ContractorService contractorService;
+
+// ✅ Show add-job form (with contractor info)
+@GetMapping("/job/add")
+public ModelAndView showAddJobForm(HttpSession session) {
+    ModelAndView mav = new ModelAndView("addJob");
+    mav.addObject("job", new JobDetails());
+
+    // Get contractor info from session
+    Long contractorId = (Long) session.getAttribute("contractorId");
+    if (contractorId != null) {
+        Contractor contractor = contractorService.getContractorById(contractorId);
+        mav.addObject("contractor", contractor);
+    }
+
+    return mav;
+}
+
+// ✅ Contractor adds job
+@PostMapping("/job/add")
+public ModelAndView addJob(@ModelAttribute("job") JobDetails job, HttpSession session) {
+
+    Long contractorId = (Long) session.getAttribute("contractorId");
+
+    if (contractorId != null) {
+        Contractor contractor = contractorService.getContractorById(contractorId);
+        job.setContractor(contractor);
+    }
+
+    job.setJobStatus("Waiting");
+    jobDetailsService.addJob(job);
+
+    // ✅ Redirect to the correct contractor's job list
+    return new ModelAndView("redirect:/job/list/contractor/" + contractorId);
+}
+
+// ✅ View all jobs of a contractor
+@GetMapping("/job/list/contractor/{contractorId}")
+public ModelAndView viewJobsByContractor(@PathVariable Long contractorId) {
+    List<JobDetails> jobList = jobDetailsService.getJobsByContractorId(contractorId);
+    ModelAndView mav = new ModelAndView("jobList");
+    mav.addObject("jobs", jobList);
+    mav.addObject("contractorId", contractorId); // optional for JSP navigation
+    return mav;
+}
+    
+    // Show all jobs
+    @GetMapping("/job/list")
+    public ModelAndView viewAllJobs() {
+        List<JobDetails> allJobs = jobDetailsService.getAllJobs();
+        ModelAndView mav = new ModelAndView("jobList");
+        mav.addObject("jobs", allJobs);
+        return mav;
+    }
+
+   
+
+    // Show accepted jobs for migrants
+    @GetMapping("/job/accepted")
+    public ModelAndView viewAcceptedJobs() {
+        List<JobDetails> acceptedJobs = jobDetailsService.getAcceptedJobs();
+        ModelAndView mav = new ModelAndView("acceptedJobs");
+        mav.addObject("jobs", acceptedJobs);
+        return mav;
+    }
+}

@@ -1,0 +1,5 @@
+package com.migrantshield.service;
+
+public class CrimeReportServiceImpl {
+
+}

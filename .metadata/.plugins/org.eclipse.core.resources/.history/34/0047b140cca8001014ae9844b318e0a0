@@ -1,0 +1,8 @@
+package com.migrantshield.service;
+
+public interface CrimeReportService {
+	void saveCrimeReport(CrimeReport crimeReport);
+    List<CrimeReport> getAllCrimeReports();
+    CrimeReport getCrimeReportById(Long id);
+    void deleteCrimeReport(Long id);
+}

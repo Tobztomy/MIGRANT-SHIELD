@@ -1,0 +1,9 @@
+package com.migrantshield.service;
+
+import org.springframework.boot.autoconfigure.batch.BatchProperties.Job;
+
+import com.migrantshield.entity.Migrant;
+
+public interface StationService {
+	void sendMigrantDataToStation(Station station, Migrant migrant, Job job);
+}

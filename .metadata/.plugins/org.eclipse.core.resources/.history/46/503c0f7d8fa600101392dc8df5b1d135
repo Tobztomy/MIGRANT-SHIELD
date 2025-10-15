@@ -1,0 +1,77 @@
+package com.migrantshield.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.migrantshield.entity.MigrantCard;
+import com.migrantshield.service.MigrantCardService;
+
+import jakarta.servlet.http.HttpServletResponse;
+
+@Controller
+public class JobCardController {
+	@Autowired
+    private MigrantCardService migrantCardService;
+	
+	@GetMapping("/approveCard")
+	public String generateAndStorePdf(@RequestParam Long cardId) {
+		 MigrantCard card = null;
+	    try {
+	    	card = migrantCardService.getCardById(cardId);
+	        if (card == null) return "redirect:/job/contractor/requests"; // handle null
+
+	        // Generate PDF in memory
+	        java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+	        com.itextpdf.text.Document document = new com.itextpdf.text.Document();
+	        com.itextpdf.text.pdf.PdfWriter.getInstance(document, baos);
+
+	        document.open();
+	        document.add(new com.itextpdf.text.Paragraph("Job Card Details"));
+	        document.add(new com.itextpdf.text.Paragraph("Card ID: " + card.getCardId()));
+	        document.add(new com.itextpdf.text.Paragraph("Migrant Name: " + card.getMigrant().getName()));
+	        document.add(new com.itextpdf.text.Paragraph("Contractor Name: " + card.getContractor().getName()));
+	        document.add(new com.itextpdf.text.Paragraph("Status: " + card.getCardStatus()));
+	        document.add(new com.itextpdf.text.Paragraph("Generated on: " + java.time.LocalDate.now()));
+	        document.close();
+
+	        // Save PDF bytes to entity
+	        card.setPdfFile(baos.toByteArray());
+	        migrantCardService.saveCard(card);
+	        migrantCardService.approveCard(cardId);
+	        Long stationId = card.getMigrant().getPoliceStation().getId();
+	        return "redirect:/migrantCardsByStation?stationId=" + stationId;
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+
+	    // Redirect back to cards list
+	    return "redirect:/job/contractor/requests" ;
+	}
+
+	 @GetMapping("/rejectCard")
+	    public String rejectCard(@RequestParam("cardId") Long cardId) {
+	        migrantCardService.rejectCard(cardId);
+	        MigrantCard card = migrantCardService.getCardById(cardId);
+	        Long stationId = card.getMigrant().getPoliceStation().getId();
+	        return "redirect:/migrantCardsByStation?stationId=" + stationId;
+	    }
+	 
+	@GetMapping("/downloadPdf")
+	public void downloadPdf(@RequestParam Long cardId, HttpServletResponse response) {
+	    try {
+	        MigrantCard card = migrantCardService.getCardById(cardId);
+	        if (card == null || card.getPdfFile() == null) return;
+
+	        response.setContentType("application/pdf");
+	        response.setHeader("Content-Disposition", "inline; filename=JobCard_" + cardId + ".pdf");
+	        response.getOutputStream().write(card.getPdfFile());
+	        response.getOutputStream().flush();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	}
+
+}

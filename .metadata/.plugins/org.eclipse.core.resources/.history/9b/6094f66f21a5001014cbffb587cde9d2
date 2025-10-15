@@ -1,0 +1,14 @@
+package com.migrantshield.repository;
+
+import java.util.List;
+
+import org.springframework.stereotype.Repository;
+
+import com.migrantshield.entity.JobDetails;
+
+@Repository
+public class JobDetailsRepository extends JpaRepository<JobDetails, Long>  {
+	// Custom query to get jobs by status
+    List<JobDetails> findByJobStatus(String jobStatus);
+
+}

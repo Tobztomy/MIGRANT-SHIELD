@@ -1,0 +1,33 @@
+package com.migrantshield.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.migrantshield.entity.JobDetails;
+import com.migrantshield.repository.JobDetailsRepository;
+
+@Service
+public class JobDetailsServiceImpl implements JobDetailsService{
+	@Autowired
+    private JobDetailsRepository jobDetailsRepository;
+
+    @Override
+    public JobDetails addJob(JobDetails job) {
+        // Set default status to "Waiting" for new jobs
+        job.setJobStatus("Waiting");
+        return jobDetailsRepository.save(job);
+    }
+
+    @Override
+    public List<JobDetails> getAcceptedJobs() {
+        return jobDetailsRepository.findByJobStatus("Accepted");
+    }
+
+    @Override
+    public List<JobDetails> getAllJobs() {
+        return jobDetailsRepository.findAll();
+    }
+
+}

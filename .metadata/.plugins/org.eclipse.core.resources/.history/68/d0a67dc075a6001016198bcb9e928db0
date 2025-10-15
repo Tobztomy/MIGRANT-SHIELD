@@ -1,0 +1,9 @@
+package com.migrantshield.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.migrantshield.entity.Migrant;
+
+public interface MigrantRepository extends JpaRepository<Migrant, Long>{
+	Migrant findByUserId(Long userId);
+}

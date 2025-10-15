@@ -1,0 +1,47 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h2>Edit Migrant Profile</h2>
+
+<c:if test="${migrant != null}">
+<form action="${pageContext.request.contextPath}/migrant/edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="id" value="${migrant.id}" />
+    
+    <p>Name: <input type="text" name="name" value="${migrant.name}" required/></p>
+    <p>Age: <input type="number" name="age" value="${migrant.age}" required/></p>
+    <p>Phone: <input type="text" name="phoneNo" value="${migrant.phoneNo}" required/></p>
+    <p>Location: <input type="text" name="location" value="${migrant.location}" required/></p>
+    <p>District: <input type="text" name="district" value="${migrant.district}" required/></p>
+    <p>State: <input type="text" name="state" value="${migrant.state}" required/></p>
+    
+    <p>Photo: <input type="file" name="photoFile"/></p>
+    <p>Aadhaar Card: <input type="file" name="aadharCardFile"/></p>
+    
+    <p>Police Station:
+        <select name="policeStation.id">
+            <c:forEach var="station" items="${stations}">
+                <option value="${station.id}" 
+                <c:if test="${migrant.policeStation.id == station.id}">selected</c:if>>${station.name}
+                </option>
+            </c:forEach>
+        </select>
+    </p>
+
+
+    <p>Status: <input type="text" name="status" value="${migrant.status}" required/></p>
+
+    <button type="submit">Update Profile</button>
+</form>
+</c:if>
+
+<c:if test="${migrant == null}">
+    <p style="color:red;">Migrant not found!</p>
+</c:if>
+</body>
+</html>

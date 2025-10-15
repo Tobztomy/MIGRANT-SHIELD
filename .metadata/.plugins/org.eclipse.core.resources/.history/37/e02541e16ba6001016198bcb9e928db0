@@ -1,0 +1,47 @@
+package com.migrantshield.service;
+
+import java.util.List;
+
+import javax.smartcardio.Card;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.migrantshield.entity.MigrantCard;
+import com.migrantshield.repository.MigrantCardRepository;
+
+@Service
+public class MigrantCardServiceImpl implements MigrantCardService{
+	 @Autowired
+	    private MigrantCardRepository cardRepo;
+
+	    @Override
+	    public MigrantCard applyCard(MigrantCard migrantcards) {
+	        return cardRepo.save(migrantcards);
+	    }
+
+	    @Override
+	    public MigrantCard updateCard(MigrantCard migrantcards) {
+	        return cardRepo.save(migrantcards);
+	    }
+
+	    @Override
+	    public MigrantCard getCardById(Long cardId) {
+	        return cardRepo.findById(cardId).orElse(null);
+	    }
+
+	    @Override
+	    public List<MigrantCard> getPendingCards() {
+	        return cardRepo.findByCardStatus("Pending");
+	    }
+	    
+	    
+	    
+	    @Override
+	    public List<Card> getCardsByStation(Long stationId) {
+	        return cardRepo.findByMigrant_PoliceStation_Id(stationId);
+	    }
+
+	    
+	    
+}

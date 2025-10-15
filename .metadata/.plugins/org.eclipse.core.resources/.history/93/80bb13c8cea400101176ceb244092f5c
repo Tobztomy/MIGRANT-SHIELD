@@ -1,0 +1,36 @@
+package com.migrantshield.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.migrantshield.entity.Migrant;
+import com.migrantshield.repository.MigrantRepository;
+
+@Service
+public class MigrantServiceImpl implements MigrantService{
+
+	@Autowired
+    private MigrantRepository migrantRepository;
+
+    
+
+    @Override
+    public List<Migrant> getAllMigrants() {
+        return migrantRepository.findAll();
+    }
+
+    @Override
+    public Migrant saveMigrant(Migrant migrant) {
+        return migrantRepository.save(migrant);
+    }
+
+    @Override
+    public void deleteMigrant(Long id) {
+        migrantRepository.deleteById(id);
+    }
+    
+   
+
+}

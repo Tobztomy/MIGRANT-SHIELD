@@ -1,0 +1,12 @@
+package com.migrantshield.service;
+
+public interface JobDetailsService {
+	 // Contractor adds a new job
+    JobDetails addJob(JobDetails job);
+
+    // Get all jobs with status "Accepted" (for migrants)
+    List<JobDetails> getAcceptedJobs();
+
+    // Get all jobs (for contractors)
+    List<JobDetails> getAllJobs();
+}

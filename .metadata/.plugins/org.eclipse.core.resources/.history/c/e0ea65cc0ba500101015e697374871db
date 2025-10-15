@@ -1,0 +1,28 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div class="profile-card">
+    <h2>${contractor.name} - Profile</h2>
+
+    <!-- Photo -->
+    <c:if test="${not empty contractor.photo}">
+        <img src="${pageContext.request.contextPath}/uploads/${contractor.photo}" alt="Contractor Photo"/>
+    </c:if>
+
+    <p><strong>Aadhaar Number:</strong> ${contractor.aadhaarNo}</p>
+    <p><strong>Phone Number:</strong> ${contractor.phoneNo}</p>
+    <p><strong>Location:</strong> ${contractor.location}</p>
+    <p><strong>District:</strong> ${contractor.district}</p>
+    <p><strong>License Number:</strong> ${contractor.licenseNo}</p>
+    <p><strong>Username:</strong> ${contractor.user.username}</p>
+    <p><strong>Police Station:</strong> ${contractor.policeStation.name}</p>
+</div>
+</body>
+</html>

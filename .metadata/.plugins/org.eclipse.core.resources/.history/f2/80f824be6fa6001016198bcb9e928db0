@@ -1,0 +1,17 @@
+package com.migrantshield.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+
+
+import com.migrantshield.service.MigrantCardService;
+
+
+@Controller
+public class StationController {
+	
+	@Autowired
+    private MigrantCardService migrantCardService;
+	
+
+}

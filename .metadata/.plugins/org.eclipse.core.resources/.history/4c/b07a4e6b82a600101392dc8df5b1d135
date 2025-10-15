@@ -1,0 +1,26 @@
+package com.migrantshield.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.migrantshield.entity.MigrantCard;
+import com.migrantshield.repository.MigrantCardRepository;
+
+@Service
+public class MigrantCardServiceImpl implements MigrantCardService{
+
+
+	    
+
+	  @Autowired
+	    private MigrantCardRepository migrantCardRepository;
+
+	    public List<MigrantCard> getCardsByStation(Long stationId) {
+	        return migrantCardRepository.findByMigrant_PoliceStation_Id(stationId);
+	    }
+
+	    
+	    
+}

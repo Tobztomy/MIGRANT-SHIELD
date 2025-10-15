@@ -1,0 +1,13 @@
+package com.migrantshield.service;
+
+public interface MigrantCardService {
+	
+	MigrantCard applyCard(MigrantCard card);
+
+    MigrantCard updateCard(MigrantCard card);
+
+    List<MigrantCard> getCardsByContractor(Long contractorId);
+
+    List<MigrantCard> getCardsByMigrant(Long migrantId);
+
+}

@@ -1,0 +1,40 @@
+package com.migrantshield.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+import com.migrantshield.service.MigrantCardService;
+
+@Controller
+public class StationController {
+	 @Autowired
+	    private MigrantCardService cardService;
+
+	    // Show cards for a specific station
+	    @GetMapping("/cards/{stationId}")
+	    public ModelAndView viewCardsByStation(@PathVariable Long stationId) {
+	        ModelAndView mv = new ModelAndView("migrantCards"); // JSP page
+	        mv.addObject("cards", cardService.getCardsByStation(stationId));
+	        mv.addObject("stationId", stationId); // Pass stationId to JSP for forms
+	        return mv;
+	    }
+
+	    @PostMapping("/approveCard")
+	    public ModelAndView approveCard(@RequestParam Long cardId, @RequestParam Long stationId) {
+	        cardService.approveCard(cardId);
+	        // Redirect back to the same station cards view
+	        return new ModelAndView("redirect:/station/cards/" + stationId);
+	    }
+
+	    @PostMapping("/rejectCard")
+	    public ModelAndView rejectCard(@RequestParam Long cardId, @RequestParam Long stationId) {
+	        cardService.rejectCard(cardId);
+	        // Redirect back to the same station cards view
+	        return new ModelAndView("redirect:/station/cards/" + stationId);
+	    }
+}

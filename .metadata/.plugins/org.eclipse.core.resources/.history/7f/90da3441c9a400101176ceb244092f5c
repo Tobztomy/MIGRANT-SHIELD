@@ -1,0 +1,5 @@
+package com.migrantshield.config;
+
+public class WebConfig {
+
+}
